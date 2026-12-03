@@ -51,7 +51,6 @@
     ]
   },
   "dependencies": {
-    "@modelcontextprotocol/node": "^2.0.0",
     "@modelcontextprotocol/server": "^2.0.0",
     "@types/node": "^20",
     "chalk": "^5.6.0",

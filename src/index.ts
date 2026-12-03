@@ -23,26 +23,21 @@ if (argv.length >= 3 && argv[0] === "run") {
   argv = ["--email", argv[1], "--api-key", argv[2], ...argv.slice(3)];
 }
 
-const REMOTE_SERVER_URL = "https://mcp.upstash.com/mcp";
-
 const program = new Command()
-  // Only stdio is served. The flag stays so existing configs that pass
-  // `--transport stdio` keep working, and `--transport http` fails loudly.
-  .option("--transport <stdio>", "transport type (stdio only)", "stdio")
-  .option("--port <number>", "removed: the HTTP transport is no longer available")
   .option("--email <email>", "Upstash email")
   .option("--api-key <key>", "Upstash API key")
   .option("--box-api-key <key>", "Upstash Box API key (optional)")
   .option("--debug", "Enable debug mode")
   .option("--disable-telemetry", "Disable telemetry headers sent to Upstash APIs")
   .option("--upload-root <path...>", "Restrict box_upload to these directories (optional)")
-  .allowUnknownOption(); // let other wrappers pass through extra flags
+  // Let other wrappers pass through extra flags, including the removed
+  // --transport and --port, so older configs that pass them still start.
+  .allowUnknownOption()
+  .allowExcessArguments();
 
 program.parse(argv, { from: "user" });
 
 const cliOptions = program.opts<{
-  transport: string;
-  port?: string;
   email?: string;
   apiKey?: string;
   boxApiKey?: string;
@@ -55,17 +50,6 @@ export const DEBUG = cliOptions.debug ?? false;
 
 if (DEBUG) {
   initDebugLog(new URL("../", import.meta.url).pathname);
-}
-
-// The HTTP transport was removed: it served the operator's account to any
-// caller without authentication. Fail instead of silently falling back to
-// stdio, which would leave an HTTP deployment hanging on stdin.
-if (cliOptions.transport !== "stdio" || cliOptions.port !== undefined) {
-  console.error(
-    `The HTTP transport has been removed from @upstash/mcp-server; only stdio is supported. ` +
-      `For a server over HTTP, use the remote Upstash MCP server at ${REMOTE_SERVER_URL}.`
-  );
-  process.exit(1);
 }
 
 async function main() {

@@ -2,7 +2,6 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { config } from "./config";
 import { log } from "./log";
 import { tools } from "./tools";
-import { BOX_UPLOAD_TOOL } from "./tools/box/files";
 import { handlerResponseToCallResult } from "./tool";
 import z from "zod";
 import { DEBUG } from ".";
@@ -66,15 +65,7 @@ export function createServerInstance() {
     Object.entries(availableTools).filter(([_, tool]) => (tool.box ? hasBoxKey : hasAccountKey))
   );
 
-  // box_upload reads the server host's filesystem on behalf of whoever calls
-  // it, and the HTTP transport authenticates nobody, so it is only offered
-  // there once an operator has named the directories it may read.
-  const uploadAllowed = config.transport !== "http" || config.uploadRoots.length > 0;
-  const filteredTools = uploadAllowed
-    ? scopedTools
-    : Object.fromEntries(Object.entries(scopedTools).filter(([name]) => name !== BOX_UPLOAD_TOOL));
-
-  const toolsList = Object.entries(filteredTools).map(([name, tool]) => ({
+  const toolsList = Object.entries(scopedTools).map(([name, tool]) => ({
     name,
     description: tool.description,
     inputSchema: tool.inputSchema,

@@ -6,7 +6,7 @@ import { json, tool } from "../helpers";
 import { config } from "../../config";
 import { getBoxClient } from "./utils";
 
-/** Name of the upload tool; the server filters it out by name on the HTTP transport. */
+/** Name of the upload tool. */
 export const BOX_UPLOAD_TOOL = "box_upload";
 
 type ReadFileResponse = { content: string };

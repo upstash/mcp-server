@@ -91,7 +91,9 @@ export function createServerInstance() {
           const response = handlerResponseToCallResult(result);
           log(
             "> tool result:",
-            response.content.map((item) => ("text" in item ? item.text : "")).join("\n")
+            tool.sensitive
+              ? "<redacted: tool returns credentials>"
+              : response.content.map((item) => ("text" in item ? item.text : "")).join("\n")
           );
           return response;
         } catch (error) {

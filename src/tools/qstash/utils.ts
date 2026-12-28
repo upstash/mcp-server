@@ -52,15 +52,10 @@ export async function getQStashCredentials(region: string): Promise<{ token: str
 }
 
 export async function createQStashClientWithToken(options: {
-  qstash_creds?: { url: string; token: string };
   region: string;
   local_mode_port: number;
 }): Promise<HttpClient> {
-  const { qstash_creds, region, local_mode_port } = options;
-
-  if (qstash_creds) {
-    return createQStashClient({ url: qstash_creds.url, token: qstash_creds.token });
-  }
+  const { region, local_mode_port } = options;
 
   if (region === "local") {
     return createQStashClient({

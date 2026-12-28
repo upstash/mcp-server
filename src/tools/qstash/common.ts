@@ -11,11 +11,4 @@ export const qstashCommon = {
     .describe(
       "Only provide when using local mode and if default does not work, the port is usually in the .env file"
     ),
-  qstash_creds: z
-    .object({
-      url: z.string(),
-      token: z.string(),
-    })
-    .optional()
-    .describe("Custom qstash credentials, overrides `region`"),
 };

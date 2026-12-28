@@ -194,12 +194,7 @@ export const qstashTools = {
       ...qstashCommon,
     }),
     handler: async (params) => {
-      const {
-        region: _region,
-        local_mode_port: _local_mode_port,
-        qstash_creds: _qstash_creds,
-        ...query
-      } = params;
+      const { region: _region, local_mode_port: _local_mode_port, ...query } = params;
       const client = await createQStashClientWithToken(params);
 
       const response = await client.get<QStashLogsResponse>("v2/logs", {
@@ -268,12 +263,7 @@ export const qstashTools = {
       ...qstashCommon,
     }),
     handler: async (params) => {
-      const {
-        region: _region,
-        local_mode_port: _local_mode_port,
-        qstash_creds: _qstash_creds,
-        ...query
-      } = params;
+      const { region: _region, local_mode_port: _local_mode_port, ...query } = params;
       const client = await createQStashClientWithToken(params);
 
       const response = await client.get<QStashDLQResponse>("v2/dlq", {

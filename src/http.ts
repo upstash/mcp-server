@@ -20,10 +20,6 @@ export type UpstashRequest = {
    */
   headers?: Record<string, string>;
   /**
-   * Optional QStash token - if provided, will use Bearer auth instead of Basic auth
-   */
-  qstashToken?: string;
-  /**
    * Abort the request after this many milliseconds.
    *
    * There is no default: the coordinator holds a shell exec open for up to an
@@ -119,11 +115,10 @@ export class HttpClient {
     }
 
     // Determine authentication method
-    const qstashToken = req.qstashToken || this.qstashToken;
     let authHeader: string;
 
-    if (qstashToken) {
-      authHeader = `Bearer ${qstashToken}`;
+    if (this.qstashToken) {
+      authHeader = `Bearer ${this.qstashToken}`;
     } else {
       const token = [config.email, config.apiKey].join(":");
       authHeader = `Basic ${Buffer.from(token).toString("base64")}`;
@@ -218,6 +213,10 @@ export const http = new HttpClient({ baseUrl: "https://api.upstash.com" });
  * Creates a QStash-enabled HttpClient with the provided token
  */
 export function createQStashClient({ url, token }: { url?: string; token: string }): HttpClient {
+  if (!token) {
+    throw new Error("QStash token is empty");
+  }
+
   return new HttpClient({
     baseUrl: url ?? "https://qstash.upstash.io",
     qstashToken: token,
